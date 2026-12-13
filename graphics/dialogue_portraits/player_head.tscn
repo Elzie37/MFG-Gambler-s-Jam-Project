@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://dg8diepwc6mek"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_71bn4"]
+bg_color = Color(0.92, 0.79856, 0.61639994, 1)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uemxc"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 4
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="Curve" id="Curve_i80jv"]
+_data = [Vector2(0, 0.49602538), 0.0, 0.0, 0, 0, Vector2(0.5131086, 0.7949125), 0.0, 0.0, 0, 0, Vector2(1, 0.5023847), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="Head" type="Panel" unique_id=1102795204]
+custom_minimum_size = Vector2(64, 64)
+anchors_preset = -1
+anchor_left = 0.49300003
+anchor_top = -0.38200003
+anchor_right = 0.49300003
+anchor_bottom = -0.38200003
+offset_left = -567.93604
+offset_top = 247.53603
+offset_right = -503.93604
+offset_bottom = 311.536
+theme_override_styles/panel = SubResource("StyleBoxFlat_71bn4")
+
+[node name="Eye1" type="Panel" parent="." unique_id=1059059883]
+layout_mode = 0
+offset_left = 31.507
+offset_top = 27.334614
+offset_right = 45.507
+offset_bottom = 41.334614
+theme_override_styles/panel = SubResource("StyleBoxFlat_uemxc")
+
+[node name="Eye2" type="Panel" parent="." unique_id=1126976201]
+layout_mode = 0
+offset_left = 47.507
+offset_top = 27.334614
+offset_right = 61.507
+offset_bottom = 41.334614
+theme_override_styles/panel = SubResource("StyleBoxFlat_uemxc")
+
+[node name="Hair" type="Line2D" parent="." unique_id=51625961]
+position = Vector2(-5.493, 60.056)
+points = PackedVector2Array(14, -5, 13, -26, 18, -40, 32, -49, 48, -49, 66, -45)
+width = 30.0
+width_curve = SubResource("Curve_i80jv")
+default_color = Color(0.42, 0.252, 0, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2

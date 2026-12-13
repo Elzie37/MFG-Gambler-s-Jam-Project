@@ -1,0 +1,158 @@
+[gd_scene format=3 uid="uid://b8gcsg1ng5pcf"]
+
+[ext_resource type="Script" uid="uid://duqv8abu3soef" path="res://scripts/body.gd" id="1_c2suf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5sov1"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 15
+border_width_top = 15
+border_width_right = 15
+border_width_bottom = 15
+border_color = Color(0.8, 0.8, 0.8, 0.52156866)
+border_blend = true
+corner_radius_top_left = 75
+corner_radius_top_right = 75
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_71bn4"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 8
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="Curve" id="Curve_71bn4"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Animation" id="Animation_ufec7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_08wsx"]
+resource_name = "attack"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.56, 1.36, 1.52, 1.76, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(2, 0.5), Vector2(0.5, 2), Vector2(0.5, 2), Vector2(2, 0.5), Vector2(2, 0.5), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.96, 1.36, 1.76, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(-260, -300), Vector2(-260, 0), Vector2(-260, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_c2suf"]
+resource_name = "idle"
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3.0000002),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.05, 0.95), Vector2(1, 1), Vector2(0.95, 1.05)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_08wsx"]
+_data = {
+&"RESET": SubResource("Animation_ufec7"),
+&"attack": SubResource("Animation_08wsx"),
+&"idle": SubResource("Animation_c2suf")
+}
+
+[node name="SlimeBody" type="Panel" unique_id=621425305]
+custom_minimum_size = Vector2(100, 100)
+offset_right = 100.0
+offset_bottom = 100.0
+pivot_offset = Vector2(47, 100)
+theme_override_styles/panel = SubResource("StyleBoxFlat_5sov1")
+script = ExtResource("1_c2suf")
+
+[node name="Eye1" type="Panel" parent="." unique_id=282294707]
+modulate = Color(1, 1, 1, 0.83137256)
+layout_mode = 0
+offset_left = 14.0
+offset_top = 31.0
+offset_right = 41.0
+offset_bottom = 71.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_71bn4")
+
+[node name="Eye2" type="Panel" parent="." unique_id=33645908]
+modulate = Color(1, 1, 1, 0.83137256)
+layout_mode = 0
+offset_left = 51.0
+offset_top = 31.0
+offset_right = 78.0
+offset_bottom = 71.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_71bn4")
+
+[node name="Horn1" type="Line2D" parent="." unique_id=125938703]
+show_behind_parent = true
+position = Vector2(10, 2)
+points = PackedVector2Array(66, 16, 83, -15)
+width = 20.0
+width_curve = SubResource("Curve_71bn4")
+default_color = Color(0, 0, 0, 1)
+
+[node name="Horn2" type="Line2D" parent="." unique_id=1844269614]
+show_behind_parent = true
+position = Vector2(-38, 2)
+points = PackedVector2Array(66, 16, 49, -14)
+width = 20.0
+width_curve = SubResource("Curve_71bn4")
+default_color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1491881622]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_08wsx")
+autoplay = &"idle"

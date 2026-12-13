@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cwgm8qsn0fx0n"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2p7v3"]
+bg_color = Color(5.5350364e-07, 0.6346435, 0.1909279, 1)
+border_width_left = 8
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 8
+border_color = Color(2.8878452e-07, 0.40337887, 0.070057325, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pc1d5"]
+bg_color = Color(1.2634322e-06, 0.4774974, 0.13565817, 1)
+border_width_left = 4
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 4
+border_color = Color(0.13333334, 0.03529412, 0.25490198, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1j7t5"]
+bg_color = Color(5.77569e-06, 0.75130504, 0.23369414, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(2.8878452e-07, 0.40337887, 0.070057325, 1)
+
+[node name="YesButton" type="Button" unique_id=1323831213]
+custom_minimum_size = Vector2(30, 30)
+offset_right = 25.0
+offset_bottom = 29.0
+theme_override_colors/font_color = Color(0.101960786, 0.34901962, 0.09803922, 1)
+theme_override_colors/font_focus_color = Color(0.101960786, 0.34901962, 0.09803922, 1)
+theme_override_colors/font_pressed_color = Color(0.101960786, 0.34901962, 0.09803922, 1)
+theme_override_colors/font_hover_color = Color(0.101960786, 0.34901962, 0.09803922, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.101960786, 0.34901962, 0.09803922, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_2p7v3")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pc1d5")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1j7t5")
+theme_override_styles/focus = SubResource("StyleBoxFlat_1j7t5")
+text = "√ "

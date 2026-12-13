@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://cidjq3qx8v5n3"]
+
+[ext_resource type="PackedScene" uid="uid://bwkkf3x1vnxcq" path="res://graphics/icons/heal_icon.tscn" id="1_220sq"]
+[ext_resource type="Script" uid="uid://5hsw2vluo7d1" path="res://scripts/slot.gd" id="1_cop0g"]
+[ext_resource type="PackedScene" uid="uid://bbuc4ns3gkurh" path="res://graphics/icons/shield.tscn" id="2_cop0g"]
+[ext_resource type="PackedScene" uid="uid://jjuiawi1u2p2" path="res://graphics/icons/special_icon.tscn" id="3_ud2am"]
+[ext_resource type="PackedScene" uid="uid://cp3riptbyupf4" path="res://graphics/icons/sword.tscn" id="4_qvy0t"]
+[ext_resource type="FontFile" uid="uid://cpuvrm3jvd0au" path="res://graphics/fonts/Skranji-Bold.ttf" id="6_ud2am"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_71bn4"]
+bg_color = Color(0.8156863, 0.8156863, 0.8156863, 0.91764706)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.1273711, 0.1273711, 0.1273711, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ud2am"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qvy0t"]
+bg_color = Color(0.1254902, 0.1254902, 0.1254902, 0.5921569)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.1273711, 0.1273711, 0.1273711, 1)
+
+[node name="Slot" type="PanelContainer" unique_id=1980066492]
+modulate = Color(1, 1, 1, 0.8509804)
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(100, 100)
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_71bn4")
+script = ExtResource("1_cop0g")
+default_panel = SubResource("StyleBoxFlat_71bn4")
+highlight_panel = SubResource("StyleBoxFlat_ud2am")
+used_panel = SubResource("StyleBoxFlat_qvy0t")
+
+[node name="Icons" type="PanelContainer" parent="." unique_id=1228274709]
+unique_name_in_owner = true
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="HealIcon" parent="Icons" unique_id=1516368143 instance=ExtResource("1_220sq")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="Shield" parent="Icons" unique_id=44055071 instance=ExtResource("2_cop0g")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="SpecialIcon" parent="Icons" unique_id=1423986943 instance=ExtResource("3_ud2am")]
+unique_name_in_owner = true
+visible = false
+position = Vector2(39.999996, 48)
+
+[node name="Sword" parent="Icons" unique_id=2011337467 instance=ExtResource("4_qvy0t")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(-20, 20)
+offset_transform_scale = Vector2(0.7, 0.7)
+offset_transform_rotation = 0.8115781
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="." unique_id=767710813]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(100, -1)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("6_ud2am")
+text = "Skill points: +5"
+horizontal_alignment = 1
+vertical_alignment = 2
+autowrap_mode = 3

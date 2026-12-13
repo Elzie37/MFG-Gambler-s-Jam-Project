@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://dm3x0hjbovqq8"]
+
+[ext_resource type="Script" uid="uid://dejoeuxa0asft" path="res://scripts/entity_ui.gd" id="1_a2hu7"]
+[ext_resource type="FontFile" uid="uid://cpuvrm3jvd0au" path="res://graphics/fonts/Skranji-Bold.ttf" id="2_p761e"]
+[ext_resource type="FontFile" uid="uid://b6rrh1fnv41d8" path="res://graphics/fonts/Skranji-Regular.ttf" id="3_e4jry"]
+
+[node name="EntityUI" type="VBoxContainer" unique_id=298383555]
+custom_minimum_size = Vector2(100, 70)
+offset_right = 106.0
+offset_bottom = 71.0
+size_flags_horizontal = 4
+theme_override_constants/separation = 0
+script = ExtResource("1_a2hu7")
+
+[node name="NameLabel" type="Label" parent="." unique_id=147957897]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("2_p761e")
+text = "gregreguregiuerhgiurehgiuehriughierhgiureh"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="AddictionLabel" type="Label" parent="." unique_id=2137934946]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_e4jry")
+text = "Addiction: 1/10"
+horizontal_alignment = 1
+
+[node name="HPBar" type="ProgressBar" parent="." unique_id=1329510146]
+unique_name_in_owner = true
+modulate = Color(0, 1, 0, 1)
+custom_minimum_size = Vector2(100, 16)
+custom_maximum_size = Vector2(-1, 16)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 3
+value = 50.0
+show_percentage = false
+
+[node name="HPLabel" type="Label" parent="HPBar" unique_id=1193106750]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -11.0
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_e4jry")
+text = "1/10"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1134943450]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="ShieldLabel" type="Label" parent="HBoxContainer" unique_id=68663809]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0.9833336, 1, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_e4jry")
+text = "Shield: 0"
+
+[node name="SpecialLabel" type="Label" parent="HBoxContainer" unique_id=610389548]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_e4jry")
+text = "SP: 0"
+horizontal_alignment = 2

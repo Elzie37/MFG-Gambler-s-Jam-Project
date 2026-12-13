@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://clcm2iiy0hnay"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_71bn4"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 9999
+corner_radius_top_right = 9999
+corner_radius_bottom_right = 9999
+corner_radius_bottom_left = 9999
+
+[node name="Circle" type="Panel" unique_id=1384050083]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_71bn4")

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Character" format=3 uid="uid://2ickn1l78p7a"]
+
+[ext_resource type="Script" uid="uid://bk2y5wgf1clc2" path="res://scripts/character.gd" id="1_aflsk"]
+
+[resource]
+script = ExtResource("1_aflsk")
+char_name = "Slimiest the Slime, the Monster King"
+self_mod = Color(0.14570008, 0.062000014, 0.62, 1)
+initial_addiction = 5.0
+special = 1
+metadata/_custom_type_script = "uid://bk2y5wgf1clc2"

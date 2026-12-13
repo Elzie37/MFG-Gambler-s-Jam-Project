@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Character" format=3 uid="uid://ch87fa27loo8c"]
+
+[ext_resource type="Script" uid="uid://bk2y5wgf1clc2" path="res://scripts/character.gd" id="1_6pqy7"]
+
+[resource]
+script = ExtResource("1_6pqy7")
+char_name = "Slimier the Slime"
+self_mod = Color(0.2133066, 0.12920001, 0.76, 1)
+initial_addiction = 5.0
+special = 1
+max_special_uses = 4
+action_order = Array[int]([3, 0, 1, 0, 1])
+metadata/_custom_type_script = "uid://bk2y5wgf1clc2"

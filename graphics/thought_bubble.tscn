@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://c5twhtg5l0ce2"]
+
+[ext_resource type="PackedScene" uid="uid://clcm2iiy0hnay" path="res://graphics/circle.tscn" id="1_32p3l"]
+[ext_resource type="Script" uid="uid://bwwwbffteq6o5" path="res://scripts/thought_bubble.gd" id="1_vx0v1"]
+[ext_resource type="PackedScene" uid="uid://bbuc4ns3gkurh" path="res://graphics/icons/shield.tscn" id="2_m7idk"]
+[ext_resource type="PackedScene" uid="uid://cp3riptbyupf4" path="res://graphics/icons/sword.tscn" id="3_dfrkg"]
+[ext_resource type="PackedScene" uid="uid://bwkkf3x1vnxcq" path="res://graphics/icons/heal_icon.tscn" id="4_dfrkg"]
+[ext_resource type="PackedScene" uid="uid://jjuiawi1u2p2" path="res://graphics/icons/special_icon.tscn" id="5_73f30"]
+[ext_resource type="FontFile" uid="uid://cpuvrm3jvd0au" path="res://graphics/fonts/Skranji-Bold.ttf" id="7_hkwy0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jujan"]
+bg_color = Color(1, 1, 1, 1)
+
+[node name="ThoughtBubble" type="Panel" unique_id=1216647885]
+custom_minimum_size = Vector2(100, 50)
+custom_maximum_size = Vector2(100, 50)
+offset_right = 100.0
+offset_bottom = 50.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_jujan")
+script = ExtResource("1_vx0v1")
+
+[node name="Circles" type="Control" parent="." unique_id=147479183]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Circle" parent="Circles" unique_id=1384050083 instance=ExtResource("1_32p3l")]
+layout_mode = 0
+offset_left = -10.0
+offset_top = -22.0
+offset_right = 30.0
+offset_bottom = 18.0
+
+[node name="Circle2" parent="Circles" unique_id=215144969 instance=ExtResource("1_32p3l")]
+layout_mode = 0
+offset_left = 28.0
+offset_top = -29.0
+offset_right = 68.0
+offset_bottom = 11.0
+
+[node name="Circle3" parent="Circles" unique_id=1069177677 instance=ExtResource("1_32p3l")]
+layout_mode = 0
+offset_left = 66.0
+offset_top = -21.0
+offset_right = 106.0
+offset_bottom = 19.0
+
+[node name="Circle5" parent="Circles" unique_id=444578821 instance=ExtResource("1_32p3l")]
+layout_mode = 0
+offset_left = 83.0
+offset_top = 10.0
+offset_right = 123.0
+offset_bottom = 50.0
+
+[node name="Circle6" parent="Circles" unique_id=324740499 instance=ExtResource("1_32p3l")]
+layout_mode = 0
+offset_left = -26.0
+offset_top = 11.0
+offset_right = 14.0
+offset_bottom = 51.0
+
+[node name="Circle7" parent="Circles" unique_id=215729896 instance=ExtResource("1_32p3l")]
+layout_mode = 0
+offset_top = 38.0
+offset_bottom = 78.0
+
+[node name="Circle9" parent="Circles" unique_id=1243830755 instance=ExtResource("1_32p3l")]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 42.0
+offset_right = 72.0
+offset_bottom = 82.0
+
+[node name="Circle13" parent="Circles" unique_id=1298579089 instance=ExtResource("1_32p3l")]
+layout_mode = 0
+offset_left = 63.0
+offset_top = 34.0
+offset_right = 103.0
+offset_bottom = 74.0
+
+[node name="Icons" type="Control" parent="." unique_id=1718488729]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Shield" parent="Icons" unique_id=44055071 instance=ExtResource("2_m7idk")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 7.0
+offset_top = -7.0
+offset_right = 82.0
+offset_bottom = 68.0
+
+[node name="Sword" parent="Icons" unique_id=2011337467 instance=ExtResource("3_dfrkg")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 18.000002
+offset_top = 15.0
+offset_right = 68.0
+offset_bottom = 25.000002
+rotation = 1.1674544
+scale = Vector2(0.75, 0.75)
+
+[node name="HealIcon" parent="Icons" unique_id=708231910 instance=ExtResource("4_dfrkg")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 11.0
+offset_top = 21.0
+offset_right = 91.0
+offset_bottom = 41.0
+
+[node name="SpecialIcon" parent="Icons" unique_id=1423986943 instance=ExtResource("5_73f30")]
+unique_name_in_owner = true
+visible = false
+position = Vector2(51, 36)
+
+[node name="Label" type="Label" parent="." unique_id=651058261]
+unique_name_in_owner = true
+modulate = Color(0, 1, 1, 1)
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 11.0
+offset_bottom = 55.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("7_hkwy0")
+theme_override_font_sizes/font_size = 32
+text = "9"
+horizontal_alignment = 1

@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://cau06adiocvhq"]
+
+[ext_resource type="Script" uid="uid://b7xydcq5o7jdb" path="res://scripts/dialogue.gd" id="1_fabun"]
+[ext_resource type="PackedScene" uid="uid://dg8diepwc6mek" path="res://graphics/dialogue_portraits/player_head.tscn" id="1_fs1ng"]
+[ext_resource type="PackedScene" uid="uid://cmgn01a1ns8qr" path="res://graphics/dialogue_portraits/sphinx_head.tscn" id="2_am505"]
+[ext_resource type="FontFile" uid="uid://cpuvrm3jvd0au" path="res://graphics/fonts/Skranji-Bold.ttf" id="2_dcftc"]
+[ext_resource type="PackedScene" uid="uid://b8gcsg1ng5pcf" path="res://graphics/bodies/slime_body.tscn" id="2_dtg6m"]
+[ext_resource type="FontFile" uid="uid://b6rrh1fnv41d8" path="res://graphics/fonts/Skranji-Regular.ttf" id="3_dtg6m"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dcftc"]
+bg_color = Color(0.13333334, 0.03529412, 0.25490198, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_71bn4"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jy3d5"]
+bg_color = Color(5.5350364e-07, 0.6346435, 0.1909279, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+
+[node name="DialogueBox" type="PanelContainer" unique_id=1021129330]
+custom_minimum_size = Vector2(750, 0)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -162.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dcftc")
+script = ExtResource("1_fabun")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=91606897]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="SpeakerIcon" type="MarginContainer" parent="HBoxContainer" unique_id=1285219649]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer/SpeakerIcon" unique_id=857916114]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_71bn4")
+
+[node name="SphinxHead" parent="HBoxContainer/SpeakerIcon/PanelContainer" unique_id=1699105795 instance=ExtResource("2_am505")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="PlayerHead" parent="HBoxContainer/SpeakerIcon/PanelContainer" unique_id=1102795204 instance=ExtResource("1_fs1ng")]
+unique_name_in_owner = true
+visible = false
+propagate_maximum_size = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.5, 1.5)
+
+[node name="SlimeBody" parent="HBoxContainer/SpeakerIcon/PanelContainer" unique_id=621425305 instance=ExtResource("2_dtg6m")]
+unique_name_in_owner = true
+visible = false
+propagate_maximum_size = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_scale = Vector2(0.9, 0.9)
+
+[node name="Cactus" type="Panel" parent="HBoxContainer/SpeakerIcon/PanelContainer" unique_id=466034524]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jy3d5")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=468661255]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Name" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=1468711793]
+unique_name_in_owner = true
+propagate_maximum_size = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_dcftc")
+theme_override_font_sizes/font_size = 32
+text = "Adventurer:"
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/VBoxContainer" unique_id=1309211692]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+
+[node name="Dialogue" type="Label" parent="HBoxContainer/VBoxContainer/MarginContainer" unique_id=1416621561]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(550, 0)
+custom_maximum_size = Vector2(953, -1)
+propagate_maximum_size = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_dtg6m")
+theme_override_font_sizes/font_size = 24
+autowrap_mode = 3

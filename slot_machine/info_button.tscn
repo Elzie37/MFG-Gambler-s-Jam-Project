@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://dboekfmbac24o"]
+
+[ext_resource type="FontFile" uid="uid://b6rrh1fnv41d8" path="res://graphics/fonts/Skranji-Regular.ttf" id="1_y6e57"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7p2tt"]
+bg_color = Color(0, 0.4500003, 1, 1)
+border_width_left = 4
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.040084735, 0, 0.70356977, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q7gdg"]
+bg_color = Color(0, 0.2919999, 0.73, 1)
+border_width_left = 2
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.0706666, 0, 0.53, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x6fu6"]
+bg_color = Color(0, 0.61666656, 1, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.17000002, 0.8893334, 1, 1)
+
+[node name="InfoButton" type="Button" unique_id=1771729522]
+custom_minimum_size = Vector2(30, 30)
+offset_right = 8.0
+offset_bottom = 8.0
+theme_override_colors/font_color = Color(0.040084735, 0, 0.70356977, 1)
+theme_override_colors/font_focus_color = Color(0.040084735, 0, 0.70356977, 1)
+theme_override_colors/font_pressed_color = Color(0.040084735, 0, 0.70356977, 1)
+theme_override_colors/font_hover_color = Color(0.040084735, 0, 0.70356977, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.040084735, 0, 0.70356977, 1)
+theme_override_colors/font_disabled_color = Color(0.040084735, 0, 0.70356977, 1)
+theme_override_fonts/font = ExtResource("1_y6e57")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_7p2tt")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_q7gdg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_x6fu6")
+theme_override_styles/focus = SubResource("StyleBoxFlat_x6fu6")
+text = "i"

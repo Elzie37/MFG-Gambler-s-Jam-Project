@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bbuc4ns3gkurh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rpqgt"]
+bg_color = Color(0.6468485, 0.6468485, 0.6468485, 1)
+border_width_left = 12
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 12
+border_color = Color(0.44136548, 0.4413655, 0.4413655, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[node name="Shield" type="Panel" unique_id=44055071]
+custom_minimum_size = Vector2(75, 75)
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_rpqgt")

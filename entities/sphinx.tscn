@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dt6xi5tq6dtfn"]
+
+[ext_resource type="Script" uid="uid://dyd0s13hpyqrc" path="res://scripts/entity.gd" id="1_f14np"]
+[ext_resource type="PackedScene" uid="uid://c5twhtg5l0ce2" path="res://graphics/thought_bubble.tscn" id="2_i2f3b"]
+[ext_resource type="PackedScene" uid="uid://ccpfkr58lpdt7" path="res://graphics/bodies/sphinx_body.tscn" id="2_lvdvv"]
+[ext_resource type="PackedScene" uid="uid://lke2bxjmga4j" path="res://dialogue/speech_bubble.tscn" id="3_on1rj"]
+[ext_resource type="PackedScene" uid="uid://dm3x0hjbovqq8" path="res://graphics/entity_ui.tscn" id="4_on1rj"]
+[ext_resource type="AudioStream" uid="uid://cnyl8ot0sb07w" path="res://sounds/Enemy Damage.ogg" id="6_6lhok"]
+[ext_resource type="AudioStream" uid="uid://byw1rwh40w4il" path="res://sounds/Recovery.ogg" id="7_fe5g3"]
+
+[node name="Sphinx" type="Node2D" unique_id=407869538]
+script = ExtResource("1_f14np")
+max_hp = 20
+damage = 5
+block = 5
+metadata/_custom_type_script = "uid://dyd0s13hpyqrc"
+
+[node name="ThoughtBubble" parent="." unique_id=1216647885 instance=ExtResource("2_i2f3b")]
+unique_name_in_owner = true
+offset_top = -228.0
+offset_bottom = -178.0
+
+[node name="SpeechBubble" parent="." unique_id=923043837 instance=ExtResource("3_on1rj")]
+unique_name_in_owner = true
+offset_left = -1.0
+offset_top = -170.0
+offset_right = 106.0
+offset_bottom = -147.0
+
+[node name="EntityUI" parent="." unique_id=298383555 instance=ExtResource("4_on1rj")]
+unique_name_in_owner = true
+offset_top = -168.0
+offset_bottom = -86.0
+size_flags_horizontal = 4
+
+[node name="Body" parent="." unique_id=278441090 instance=ExtResource("2_lvdvv")]
+unique_name_in_owner = true
+
+[node name="Hurt" type="AudioStreamPlayer2D" parent="." unique_id=1215910126]
+unique_name_in_owner = true
+stream = ExtResource("6_6lhok")
+volume_db = -4.0
+
+[node name="Heal" type="AudioStreamPlayer2D" parent="." unique_id=1659321584]
+unique_name_in_owner = true
+stream = ExtResource("7_fe5g3")

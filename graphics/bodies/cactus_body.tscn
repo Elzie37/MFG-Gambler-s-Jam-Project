@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://5angewgujs66"]
+
+[ext_resource type="Script" uid="uid://duqv8abu3soef" path="res://scripts/body.gd" id="1_x3lu1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8tdp3"]
+bg_color = Color(5.5350364e-07, 0.6346435, 0.1909279, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+
+[sub_resource type="Animation" id="Animation_x3lu1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Line2D:points")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [PackedVector2Array(-52, 30, -55, 98, 27, 101, 28, 146, 97, 150, 96, 85)]
+}
+
+[sub_resource type="Animation" id="Animation_wjoje"]
+resource_name = "attack"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Line2D:points")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.75, 1.0666667, 1.3, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [PackedVector2Array(-52, 30, -55, 98, 27, 101, 28, 146, 97, 150, 96, 85), PackedVector2Array(-101, 54, -55, 98, 27, 101, 28, 146, 97, 150, 96, 85), PackedVector2Array(-117, 97, -55, 98, 27, 101, 28, 146, 97, 150, 96, 85), PackedVector2Array(-221, 97, -55, 98, 27, 101, 28, 146, 97, 150, 96, 85), PackedVector2Array(-117, 97, -55, 98, 27, 101, 28, 146, 97, 150, 96, 85), PackedVector2Array(-101, 54, -55, 98, 27, 101, 28, 146, 97, 150, 96, 85), PackedVector2Array(-52, 30, -55, 98, 27, 101, 28, 146, 97, 150, 96, 85)]
+}
+
+[sub_resource type="Animation" id="Animation_xs63n"]
+resource_name = "idle"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Line2D:points")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.96666664, 1.5000001),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [PackedVector2Array(-52, 30, -55, 98, 27, 101, 28, 146, 97, 150, 96, 85), PackedVector2Array(-72, 41, -55, 98, 27, 101, 28, 146, 97, 150, 82, 83), PackedVector2Array(-52, 30, -55, 98, 27, 101, 28, 146, 97, 150, 96, 85), PackedVector2Array(-27, 34, -55, 98, 27, 101, 28, 146, 97, 150, 115, 94)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xs63n"]
+_data = {
+&"RESET": SubResource("Animation_x3lu1"),
+&"attack": SubResource("Animation_wjoje"),
+&"idle": SubResource("Animation_xs63n")
+}
+
+[node name="CactusBody" type="Panel" unique_id=1068422816]
+offset_top = -215.0
+offset_right = 56.0
+offset_bottom = -1.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8tdp3")
+script = ExtResource("1_x3lu1")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1106389737]
+show_behind_parent = true
+points = PackedVector2Array(-52, 30, -55, 98, 27, 101, 28, 146, 97, 150, 96, 85)
+width = 30.0
+default_color = Color(5.5350364e-07, 0.6346435, 0.1909279, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2457784]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_xs63n")

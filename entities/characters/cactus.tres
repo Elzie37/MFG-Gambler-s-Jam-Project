@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Character" format=3 uid="uid://btxnlwt6dp78"]
+
+[ext_resource type="Script" uid="uid://bk2y5wgf1clc2" path="res://scripts/character.gd" id="1_mmbqb"]
+
+[resource]
+script = ExtResource("1_mmbqb")
+char_name = "A Random Cactus"
+initial_addiction = 3.0
+special = 2
+action_order = Array[int]([3, 1, 0, 2, 2])
+metadata/_custom_type_script = "uid://bk2y5wgf1clc2"

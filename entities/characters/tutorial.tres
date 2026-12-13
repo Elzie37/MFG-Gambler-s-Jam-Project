@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Character" format=3 uid="uid://b2v5qcpnqtpye"]
+
+[ext_resource type="Script" uid="uid://bk2y5wgf1clc2" path="res://scripts/character.gd" id="1_0kssh"]
+
+[resource]
+script = ExtResource("1_0kssh")
+char_name = "Tutorial"
+metadata/_custom_type_script = "uid://bk2y5wgf1clc2"

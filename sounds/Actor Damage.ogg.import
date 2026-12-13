@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cl706tqqw0ftl"
+path="res://.godot/imported/Actor Damage.ogg-72817b165980bda5642ba8d1ba3af1c4.oggvorbisstr"
+
+[deps]
+
+source_file="res://sounds/Actor Damage.ogg"
+dest_files=["res://.godot/imported/Actor Damage.ogg-72817b165980bda5642ba8d1ba3af1c4.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

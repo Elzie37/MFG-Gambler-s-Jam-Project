@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dpu5kp52mstft"]
+
+[ext_resource type="Script" uid="uid://du6s205divqy3" path="res://scripts/slot_scroller.gd" id="1_3rl5k"]
+
+[sub_resource type="Gradient" id="Gradient_h4gf1"]
+offsets = PackedFloat32Array(0, 0.3, 0.7, 1)
+colors = PackedColorArray(0.15686275, 0.19607843, 0.15686275, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.15631491, 0.15631491, 0.15631485, 1)
+metadata/_snap_enabled = true
+metadata/_snap_count = 20
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3nbxd"]
+gradient = SubResource("Gradient_h4gf1")
+fill_to = Vector2(0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_71bn4"]
+texture = SubResource("GradientTexture2D_3nbxd")
+
+[node name="SlotScroller" type="PanelContainer" unique_id=1576772407]
+offset_right = 94.0
+offset_bottom = 146.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_71bn4")
+script = ExtResource("1_3rl5k")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1098931850]
+unique_name_in_owner = true
+process_priority = 3
+layout_mode = 2
+size_flags_horizontal = 4
+scroll_vertical_custom_step = 5.0
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer" unique_id=1258299001]
+layout_mode = 2
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/MarginContainer" unique_id=204188701]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 50

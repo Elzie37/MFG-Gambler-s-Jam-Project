@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Character" format=3 uid="uid://bb7nv04g16bcb"]
+
+[ext_resource type="Script" uid="uid://bk2y5wgf1clc2" path="res://scripts/character.gd" id="1_wjxfn"]
+
+[resource]
+script = ExtResource("1_wjxfn")
+char_name = "Chopped-Lookin' Zombie Sphinx"
+initial_addiction = 9.0
+max_special_uses = 5
+action_order = Array[int]([3, 1, 0, 1, 2])
+metadata/_custom_type_script = "uid://bk2y5wgf1clc2"

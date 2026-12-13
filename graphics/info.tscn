@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://dsgrw18lvcqhg"]
+
+[ext_resource type="FontFile" uid="uid://cpuvrm3jvd0au" path="res://graphics/fonts/Skranji-Bold.ttf" id="1_gry2e"]
+[ext_resource type="FontFile" uid="uid://b6rrh1fnv41d8" path="res://graphics/fonts/Skranji-Regular.ttf" id="2_pf5qf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pf5qf"]
+bg_color = Color(0.10666666, 0, 0.2, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_pf5qf"]
+paragraph_spacing = 8.0
+
+[node name="Info" type="CanvasLayer" unique_id=2129959262]
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2124624190]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 32
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=619941162]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pf5qf")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/PanelContainer" unique_id=1144083249]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer" unique_id=602556608]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=872067924]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=2016344564]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_gry2e")
+theme_override_font_sizes/font_size = 32
+text = "Addiction:"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=712150183]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_gry2e")
+text = "Addiction increases when the NPC:"
+
+[node name="Label2" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1194176484]
+custom_maximum_size = Vector2(450, -1)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("2_pf5qf")
+text = "+Rolls a buff
+++Busts on the 2nd or 3rd slot when the previous slots aren't nothing (BUST cancels all effects).
++++Rolls a near-miss (the first two effects match, but the third one doesn't)
+++++Gains a positive bonus effect from the slot machine"
+autowrap_mode = 3
+
+[node name="Label4" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=322980349]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("1_gry2e")
+text = "Addiction decreases when the NPC:"
+
+[node name="Label5" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1525386995]
+custom_maximum_size = Vector2(450, -1)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("2_pf5qf")
+text = "-Rolls a debuff
+--Rolls nothing
+--Busts on the 2nd or 3rd slot when the previous effects are nothing
+---Busts on the first slot
+----Gains a negative bonus effect from the slot machine
+(Characters with addiction > 10 lose addiction less easily)
+
+NOTE: This is not an accurate depiction of how gambling addictions work in real lif.)"
+autowrap_mode = 3
+
+[node name="Control" type="Control" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1666368704]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.15
+mouse_filter = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1793553400]
+layout_mode = 2
+size_flags_horizontal = 10
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2" unique_id=1684243583]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_gry2e")
+theme_override_font_sizes/font_size = 32
+text = "Match-3 bonus effects:"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2" unique_id=621897117]
+custom_maximum_size = Vector2(450, -1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_gry2e")
+text = "NPCs gain an additional special effect when they roll 3 slots of the same type:"
+autowrap_mode = 3
+
+[node name="Label3" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2" unique_id=37721158]
+custom_maximum_size = Vector2(443, -1)
+layout_mode = 2
+theme_override_constants/line_spacing = 8
+theme_override_fonts/font = ExtResource("2_pf5qf")
+text = "Damage buffs: Next attack is guarunteed to kill
+Damage debuffs: Skip current turn
+Block buffs: Immune to next instance of damage
+Block debuffs: Takes doubled damage for the rest of the battle
+Gain SP: Using skills no longer costs SP this battle
+Lose SP: Can no longer use special skill
+Healing power buff: Instantly heal to full HP
+Healing debuffs: Can't be healed this turn; all future slot machine spins cost 2x as much HP
+Nothing: Set addiction to 0
+(When gaining a positive bonus, the NPC will switch to perform the corresponding action (ie. Matching 3 damage buffs will cause them to instantly attack)"
+label_settings = SubResource("LabelSettings_pf5qf")
+autowrap_mode = 3

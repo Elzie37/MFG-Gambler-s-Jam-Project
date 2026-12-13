@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://d3dvl18ufk8bb"]
+
+[ext_resource type="Script" uid="uid://dyd0s13hpyqrc" path="res://scripts/entity.gd" id="1_2ieve"]
+[ext_resource type="PackedScene" uid="uid://5angewgujs66" path="res://graphics/bodies/cactus_body.tscn" id="2_2s3ps"]
+[ext_resource type="PackedScene" uid="uid://c5twhtg5l0ce2" path="res://graphics/thought_bubble.tscn" id="3_xdsi6"]
+[ext_resource type="PackedScene" uid="uid://lke2bxjmga4j" path="res://dialogue/speech_bubble.tscn" id="4_cesd0"]
+[ext_resource type="PackedScene" uid="uid://dm3x0hjbovqq8" path="res://graphics/entity_ui.tscn" id="5_447gj"]
+[ext_resource type="AudioStream" uid="uid://dsfcprss3h6nd" path="res://sounds/Equip.ogg" id="6_447gj"]
+[ext_resource type="AudioStream" uid="uid://byw1rwh40w4il" path="res://sounds/Recovery.ogg" id="7_1iulo"]
+
+[node name="Cactus" type="Node2D" unique_id=1071162809]
+script = ExtResource("1_2ieve")
+max_hp = 10
+damage = 13
+block = 1
+metadata/_custom_type_script = "uid://dyd0s13hpyqrc"
+
+[node name="Body" parent="." unique_id=1068422816 instance=ExtResource("2_2s3ps")]
+unique_name_in_owner = true
+offset_top = -155.0
+offset_bottom = 59.0
+
+[node name="ThoughtBubble" parent="." unique_id=1216647885 instance=ExtResource("3_xdsi6")]
+unique_name_in_owner = true
+offset_left = -22.0
+offset_top = -294.0
+offset_right = 78.0
+offset_bottom = -244.0
+
+[node name="SpeechBubble" parent="." unique_id=923043837 instance=ExtResource("4_cesd0")]
+unique_name_in_owner = true
+offset_left = -26.0
+offset_top = -237.0
+offset_right = 81.0
+offset_bottom = -214.0
+
+[node name="EntityUI" parent="." unique_id=298383555 instance=ExtResource("5_447gj")]
+unique_name_in_owner = true
+offset_left = -29.0
+offset_top = -223.0
+offset_right = 77.0
+offset_bottom = -141.0
+
+[node name="Hurt" type="AudioStreamPlayer2D" parent="." unique_id=112748963]
+unique_name_in_owner = true
+stream = ExtResource("6_447gj")
+
+[node name="Heal" type="AudioStreamPlayer2D" parent="." unique_id=46514671]
+unique_name_in_owner = true
+stream = ExtResource("7_1iulo")

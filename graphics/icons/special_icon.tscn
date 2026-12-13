@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://jjuiawi1u2p2"]
+
+[node name="SpecialIcon" type="Line2D" unique_id=1423986943]
+scale = Vector2(0.126, 0.126)
+points = PackedVector2Array(1, -338, 61, -123, 271, -239, 147, -41, 264, 128, 56, 71, -37, 248, -74, 55, -256, 51, -126, -59, -245, -256, -37, -133)
+closed = true
+width = 25.0
+default_color = Color(1, 0.4509804, 0, 1)
+sharp_limit = 20.0
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=347076584]
+color = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(1, -338, 61, -123, 271, -239, 147, -41, 264, 128, 56, 71, -37, 248, -74, 55, -256, 51, -126, -59, -245, -256, -37, -133)

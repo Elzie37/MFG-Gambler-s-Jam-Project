@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://cmgn01a1ns8qr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_71bn4"]
+bg_color = Color(0.24763516, 0.26106712, 0.1802564, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1pjli"]
+bg_color = Color(0.3019608, 0.31764707, 0.22352941, 1)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fp4k3"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 4
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[node name="SphinxHead" type="Panel" unique_id=1699105795]
+custom_minimum_size = Vector2(100, 85)
+offset_top = -85.0
+offset_right = 100.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_71bn4")
+
+[node name="Panel3" type="Panel" parent="." unique_id=1788655788]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 21.0
+offset_right = 85.0
+offset_bottom = 90.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1pjli")
+
+[node name="Eye2" type="Panel" parent="Panel3" unique_id=159940407]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 20.0
+offset_right = 24.0
+offset_bottom = 39.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_fp4k3")
+
+[node name="Eye3" type="Panel" parent="Panel3" unique_id=1359555076]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 20.0
+offset_right = 44.0
+offset_bottom = 39.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_fp4k3")

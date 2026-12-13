@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://cp3riptbyupf4"]
+
+[sub_resource type="Curve" id="Curve_vpvht"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.930304, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_71bn4"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Sword" type="ColorRect" unique_id=2011337467]
+custom_minimum_size = Vector2(50, 10)
+offset_left = -25.0
+offset_right = 25.0
+offset_bottom = 10.0
+color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+
+[node name="Blade" type="Line2D" parent="." unique_id=628596087]
+show_behind_parent = true
+points = PackedVector2Array(25, 5, 25, -104)
+width = 20.0
+width_curve = SubResource("Curve_vpvht")
+default_color = Color(0.6468485, 0.6468485, 0.6468485, 1)
+
+[node name="Handle" type="ColorRect" parent="." unique_id=1218739586]
+show_behind_parent = true
+layout_mode = 0
+offset_left = 19.0
+offset_right = 31.0
+offset_bottom = 40.0
+color = Color(0.18789336, 0.18789336, 0.18789336, 1)
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1239837018]
+points = PackedVector2Array(25, 0, 25, -100)
+width = 2.0
+width_curve = SubResource("Curve_71bn4")

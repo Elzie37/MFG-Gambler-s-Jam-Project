@@ -1,0 +1,131 @@
+[gd_scene format=3 uid="uid://dthxd372dche6"]
+
+[ext_resource type="PackedScene" uid="uid://xm2s8ppqjf3t" path="res://graphics/background.tscn" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://cfk4t1r52d2n7" path="res://scripts/game.gd" id="1_fc0e3"]
+[ext_resource type="Script" uid="uid://ciyhjq7n64vgr" path="res://scripts/enemies.gd" id="3_feb5d"]
+[ext_resource type="PackedScene" uid="uid://b1jsvvgqmlnym" path="res://entities/player.tscn" id="3_ryrav"]
+[ext_resource type="PackedScene" uid="uid://b718djcpber7s" path="res://entities/waves/wave_1.tscn" id="5_iotsf"]
+[ext_resource type="Script" uid="uid://7x1160bbsgk2" path="res://scripts/wave.gd" id="6_lc2xo"]
+[ext_resource type="PackedScene" uid="uid://bxf5e3y78k2cv" path="res://slot_machine/slot_machine.tscn" id="6_ryrav"]
+[ext_resource type="PackedScene" uid="uid://cau06adiocvhq" path="res://dialogue/dialogue_box.tscn" id="7_eow3j"]
+[ext_resource type="PackedScene" uid="uid://dboekfmbac24o" path="res://slot_machine/info_button.tscn" id="9_iotsf"]
+[ext_resource type="FontFile" uid="uid://b6rrh1fnv41d8" path="res://graphics/fonts/Skranji-Regular.ttf" id="9_lc2xo"]
+[ext_resource type="AudioStream" uid="uid://eocwr3tusiey" path="res://sounds/chill - robot's can chill too!.wav" id="11_iotsf"]
+[ext_resource type="AudioStream" uid="uid://vaxkr5ye1t8i" path="res://sounds/battle - courtroom brawl.wav" id="11_mfdv2"]
+[ext_resource type="PackedScene" uid="uid://dsgrw18lvcqhg" path="res://graphics/info.tscn" id="12_215e1"]
+[ext_resource type="PackedScene" uid="uid://cflhw7qjv62ag" path="res://graphics/death_screen.tscn" id="13_7sc4i"]
+
+[sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_jy3d5"]
+clip_count = 2
+clip_0/name = &"Walking"
+clip_0/stream = ExtResource("11_iotsf")
+clip_0/auto_advance = 0
+clip_1/name = &"Battle"
+clip_1/stream = ExtResource("11_mfdv2")
+clip_1/auto_advance = 0
+_transitions = {
+Vector2i(0, 1): {
+"fade_beats": 4.0,
+"fade_mode": 3,
+"from_time": 0,
+"to_time": 1
+},
+Vector2i(1, 1): {
+"fade_beats": 4.0,
+"fade_mode": 3,
+"from_time": 2,
+"to_time": 1
+}
+}
+
+[node name="Game" type="Node2D" unique_id=301288642]
+script = ExtResource("1_fc0e3")
+
+[node name="Background" parent="." unique_id=2126034436 instance=ExtResource("1_80nbo")]
+unique_name_in_owner = true
+
+[node name="Player" parent="." unique_id=2145680318 instance=ExtResource("3_ryrav")]
+unique_name_in_owner = true
+position = Vector2(79, 414)
+damage = 5
+block = 3
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1954236064]
+unique_name_in_owner = true
+position = Vector2(1267, 325)
+script = ExtResource("3_feb5d")
+
+[node name="Wave1" parent="Enemies" unique_id=332154202 instance=ExtResource("5_iotsf")]
+script = ExtResource("6_lc2xo")
+
+[node name="SlotMachine" parent="." unique_id=1826456939 instance=ExtResource("6_ryrav")]
+unique_name_in_owner = true
+visible = false
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1146973033]
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=885287193]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 60.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=1627018653]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TurnLabel" type="Label" parent="CanvasLayer/MarginContainer/HBoxContainer" unique_id=718833079]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("9_lc2xo")
+theme_override_font_sizes/font_size = 32
+text = "Current turn: None"
+horizontal_alignment = 2
+
+[node name="Control" type="Control" parent="CanvasLayer/MarginContainer/HBoxContainer" unique_id=608050280]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.1
+
+[node name="InfoButton" parent="CanvasLayer/MarginContainer/HBoxContainer" unique_id=1771729522 instance=ExtResource("9_iotsf")]
+visibility_layer = 32
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="DialogueBox" parent="CanvasLayer" unique_id=1021129330 instance=ExtResource("7_eow3j")]
+unique_name_in_owner = true
+offset_top = -154.0
+
+[node name="Info" parent="." unique_id=2129959262 instance=ExtResource("12_215e1")]
+unique_name_in_owner = true
+process_mode = 4
+visible = false
+
+[node name="DeathScreen" parent="." unique_id=572345861 instance=ExtResource("13_7sc4i")]
+unique_name_in_owner = true
+visible = false
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=2020435394]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamInteractive_jy3d5")
+autoplay = true
+bus = &"BGM"
+
+[connection signal="child_entered_tree" from="." to="." method="_on_child_entered_tree"]
+[connection signal="reached_position" from="Enemies" to="." method="_on_enemies_reached_position"]
+[connection signal="child_entered_tree" from="Enemies/Wave1" to="." method="_on_child_entered_tree"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/HBoxContainer/InfoButton" to="." method="_on_info_button_pressed"]
+[connection signal="oozey_attack" from="CanvasLayer/DialogueBox" to="." method="_on_dialogue_box_oozey_attack"]
+[connection signal="show_slot_machine" from="CanvasLayer/DialogueBox" to="." method="_on_dialogue_box_show_slot_machine"]
+[connection signal="slimey_attack" from="CanvasLayer/DialogueBox" to="." method="_on_dialogue_box_slimey_attack"]
+[connection signal="start_battle" from="CanvasLayer/DialogueBox" to="." method="_on_dialogue_box_start_battle"]
+[connection signal="start_turns" from="CanvasLayer/DialogueBox" to="." method="start_turns"]
+[connection signal="wait_for_attack_down" from="CanvasLayer/DialogueBox" to="." method="_on_dialogue_box_wait_for_attack_down"]
+[connection signal="retry_current" from="DeathScreen" to="." method="reload_battle"]

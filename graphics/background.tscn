@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://xm2s8ppqjf3t"]
+
+[ext_resource type="Script" uid="uid://d0elgrayvx1l7" path="res://scripts/background.gd" id="1_7ac8x"]
+
+[sub_resource type="Gradient" id="Gradient_80nbo"]
+interpolation_mode = 2
+colors = PackedColorArray(0.7380309, 0.73803085, 0.73803085, 0, 0.10612627, 0.103271864, 0.11591711, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_3nbxd"]
+noise_type = 0
+frequency = 0.0034
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_jy3d5"]
+width = 4000
+height = 740
+noise = SubResource("FastNoiseLite_3nbxd")
+color_ramp = SubResource("Gradient_80nbo")
+seamless = true
+
+[sub_resource type="Gradient" id="Gradient_mwb40"]
+offsets = PackedFloat32Array(0, 0.13461539, 0.5264423)
+colors = PackedColorArray(0.4, 0.3608, 0.23200002, 1, 0.46, 0.43546668, 0.27600002, 1, 0.12240001, 0.18, 0.15888001, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_71bn4"]
+gradient = SubResource("Gradient_mwb40")
+width = 1180
+height = 400
+fill_to = Vector2(0, 1)
+repeat = 2
+
+[sub_resource type="Gradient" id="Gradient_uemxc"]
+offsets = PackedFloat32Array(0, 0.34855768, 1)
+colors = PackedColorArray(0.9349067, 0.83371997, 7.70092e-07, 0, 0.8686618, 0.7291035, 0, 0, 0.28448498, 0.242421, 2.4065375e-07, 0.77254903)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_mwb40"]
+noise_type = 0
+seed = 22
+frequency = 0.0182
+offset = Vector3(0, 295.77, 0)
+fractal_octaves = 3
+fractal_gain = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_71bn4"]
+width = 1140
+height = 400
+noise = SubResource("FastNoiseLite_mwb40")
+color_ramp = SubResource("Gradient_uemxc")
+seamless = true
+seamless_blend_skirt = 1.0
+
+[sub_resource type="Gradient" id="Gradient_7ac8x"]
+offsets = PackedFloat32Array(0, 0.14666666, 0.37555555, 0.64444447)
+colors = PackedColorArray(0.4, 0.3608, 0.23200002, 0, 0.46, 0.43546668, 0.27600002, 0.18039216, 0.35802, 0.36, 0.2412, 0.37254903, 0.12240001, 0.18, 0.15888001, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xxjr5"]
+gradient = SubResource("Gradient_7ac8x")
+width = 1180
+height = 400
+fill_to = Vector2(0, 1)
+repeat = 2
+
+[node name="Background" type="Node2D" unique_id=2126034436]
+script = ExtResource("1_7ac8x")
+
+[node name="Sky" type="CanvasLayer" parent="." unique_id=1634772992]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="Sky" unique_id=1686471449]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.83137256, 0.15294118, 0.16078432, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Clouds" type="Parallax2D" parent="." unique_id=763866763]
+unique_name_in_owner = true
+repeat_size = Vector2(4000, 0)
+autoscroll = Vector2(-100, 0)
+
+[node name="TextureRect4" type="TextureRect" parent="Clouds" unique_id=2075563679]
+offset_right = 2000.0
+offset_bottom = 740.0
+texture = SubResource("NoiseTexture2D_jy3d5")
+
+[node name="Ground" type="Parallax2D" parent="." unique_id=1307713076]
+unique_name_in_owner = true
+scroll_offset = Vector2(-36, 358)
+repeat_size = Vector2(1180, 0)
+autoscroll = Vector2(-100, 0)
+
+[node name="TextureRect" type="TextureRect" parent="Ground" unique_id=1047491058]
+offset_right = 1180.0
+offset_bottom = 400.0
+texture = SubResource("GradientTexture2D_71bn4")
+
+[node name="TextureRect2" type="TextureRect" parent="Ground" unique_id=1281838783]
+self_modulate = Color(1, 1, 1, 0.59607846)
+offset_right = 1180.0
+offset_bottom = 400.0
+texture = SubResource("NoiseTexture2D_71bn4")
+
+[node name="TextureRect3" type="TextureRect" parent="Ground" unique_id=1519163483]
+offset_right = 1180.0
+offset_bottom = 400.0
+texture = SubResource("GradientTexture2D_xxjr5")
